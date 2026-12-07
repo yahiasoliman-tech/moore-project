@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قانون مور وطاقة الخوادم</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f6fb;--card:#fff;--text:#1b2433;--muted:#5d6b80;--head:#0b4a8f;--nav:#0d2a4d;--accent:#f2a900;--bar:#1f6bb5;--line:#d5deeb;--th:#dce8f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141d;--card:#18212e;--text:#e6ecf5;--muted:#9aa9bd;--head:#7db7f5;--nav:#09182c;--bar:#4a90d9;--line:#2c3a4d;--th:#1f3047}}
+:root[data-theme="dark"]{--bg:#0e141d;--card:#18212e;--text:#e6ecf5;--muted:#9aa9bd;--head:#7db7f5;--nav:#09182c;--bar:#4a90d9;--line:#2c3a4d;--th:#1f3047}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.9}
+header{background:linear-gradient(135deg,#0b3d78,#1167b1);color:#fff;padding:22px 16px}
+header h1{margin:0;font-size:1.5rem}header p{margin:4px 0 0;opacity:.9;font-size:.9rem}
+nav{background:var(--nav);display:flex;gap:6px;overflow-x:auto;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav a{color:#cfd9e8;text-decoration:none;white-space:nowrap;padding:6px 12px;border-radius:8px;font-size:.85rem}
+nav a.on{background:var(--accent);color:#1b1b1b;font-weight:700}
+main{max-width:820px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:12px;padding:14px 16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+h2{color:var(--head);border-right:5px solid var(--accent);padding-right:10px;font-size:1.15rem;margin:24px 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px;text-align:right}th{background:var(--th)}
+.tl{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.tl div{min-width:130px;flex:1;background:var(--card);border-top:4px solid var(--bar);border-radius:8px;padding:8px;text-align:center;font-size:.85rem;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.tl b{color:var(--head);display:block}
+.row{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.85rem}
+.row span:first-child{width:92px;flex:none}
+.track{flex:1;background:var(--th);border-radius:6px;height:22px}
+.fill{height:100%;background:var(--bar);border-radius:6px;min-width:3px}.fill.o{background:var(--accent)}
+.row b{width:62px;flex:none}
+.note{color:var(--muted);font-size:.82rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.grid a{display:block;background:var(--card);border-right:4px solid var(--bar);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.grid a b{color:var(--head);display:block}
+ol.src{font-size:.85rem;padding-right:20px}ol.src a{color:var(--bar);word-break:break-all}
+label{display:block;padding:6px 0}
+button{background:var(--bar);color:#fff;border:0;border-radius:8px;padding:8px 18px;font:inherit;cursor:pointer}
+.pager{display:flex;justify-content:space-between;margin:20px 0}
+.pager a{color:var(--bar);text-decoration:none;font-weight:700}
+footer{background:var(--nav);color:#cfd9e8;text-align:center;padding:14px;font-size:.8rem;margin-top:30px}
+</style>
+</head>
+<body>
+<header><h1 id="t">قانون مور وطاقة الخوادم</h1><p>مشروع: قانون مور وطاقة الخوادم | الصف الثاني الثانوي</p></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer>مشروع البرمجة والذكاء الاصطناعي، 2026/2027 · المراجع في نهاية كل صفحة</footer>
+<script>
+var P=[
+{id:"p1",n:"1: تطور المعالجات",t:"الطالب 1: تطور المعالجات من الأربعينيات إلى اليوم",d:"من الصمامات إلى الترانزستور والدوائر المتكاملة",
+q:"ما المراحل الرئيسية لتطور المعالجات منذ الأربعينيات حتى اليوم، وكيف غيّرت كل مرحلة استهلاك الطاقة؟",
+body:["بدأت الحواسيب الإلكترونية بالصمامات المفرغة. حاسوب ENIAC عام 1946 استخدم 17,468 صمامًا واستهلك نحو 150 كيلوواتًا، وكان يحتل غرفة كبيرة. كل صمام يسخن حتى يعمل، فتضيع طاقة كثيرة على شكل حرارة. في ديسمبر 1947 نجح باردين وبراتين في صنع أول ترانزستور، وهو مفتاح صغير من مادة شبه موصلة لا يحتاج لتسخين. ثم اخترع جاك كيلبي الدائرة المتكاملة عام 1958، فصارت عدة مكونات على قطعة واحدة. في 1971 ظهر أول معالج تجاري دقيق هو Intel 4004 وفيه 2,300 ترانزستور فقط. ومنذ ذلك واصل المصنعون التصغير حتى وصل معالج Apple M1 Ultra عام 2022 إلى 114 مليار ترانزستور.","كل مرحلة جعلت المفتاح الإلكتروني أصغر وأسرع وأقل حرارة، فصارت العملية الواحدة تحتاج طاقة أقل بكثير. عدد الترانزستورات زاد من 2,300 إلى 114 مليار، أي ملايين المرات، وهذا هو قانون مور في الواقع."],
+tl:[["1946","ENIAC","17,468 صمامًا · 150 كيلوواتًا"],["1947","أول ترانزستور","(مختبرات بل)"],["1958","أول دائرة متكاملة","(جاك كيلبي)"],["1971","Intel 4004","2,300 ترانزستور"],["2022","Apple M1 Ultra","114 مليار ترانزستور"]],
+note:"لم نكتب استهلاك كل معالج لأن الأرقام غير موحدة القياس بين العصور.",
+src:[["ENIAC (ويكيبيديا، الاستهلاك 150 كيلوواتًا)","https://en.wikipedia.org/wiki/ENIAC"],["متحف الجيش الأمريكي، ENIAC (17,468 صمامًا)","https://www.thenmusa.org/armyinnovations/innovationeniaccomputer/"],["متحف تاريخ الحاسوب، خط زمني لمحرك السيليكون (1947 و1958)","https://www.computerhistory.org/siliconengine/timeline/"],["Intel 4004 (ويكيبيديا)","https://en.wikipedia.org/wiki/Intel_4004"],["Apple M1 Ultra (ويكيبيديا)","https://en.wikipedia.org/wiki/Apple_M1_Ultra"]]},
+{id:"p2",n:"2: حدود قانون مور",t:"الطالب 2: الحدود الفيزيائية لقانون مور",d:"الحرارة والتسرب الكهربائي",
+q:"ما الحدود الفيزيائية (الحرارة والتسرب الكهربائي) التي تهدد استمرار قانون مور، وما أثرها على الطاقة؟",
+body:["في 1974 وضع روبرت دينارد قاعدة تقول: عندما يصغر الترانزستور ينخفض الجهد والتيار معه، فتبقى الحرارة في كل مليمتر من الشريحة ثابتة تقريبًا. لذلك استطاع المصنعون رفع السرعة وإضافة ترانزستورات دون أن تسخن الشريحة أكثر. حوالي عام 2005 توقفت هذه القاعدة. السبب الأول هو التسرب الكهربائي: عندما تصبح الطبقات العازلة رقيقة جدًا (سمك أحد العوازل في جيل 65 نانومتر كان 1.2 نانومتر فقط، أي نحو 5 طبقات ذرية) يمر تيار صغير حتى والترانزستور مغلق، فتضيع طاقة بلا فائدة. السبب الثاني هو الحرارة: لم نعد نستطيع خفض الجهد أكثر، فتزيد الحرارة في كل مليمتر مع زيادة عدد الترانزستورات. وصلت المعالجات إلى حد نحو 100 وات يمكن تبريده بمروحة عادية، فتوقفت السرعة عند 4 إلى 6 جيجاهرتز تقريبًا.","التصغير ما زال مستمرًا، لكنه لم يعد يوفر الطاقة وحده. لهذا لجأت الشركات إلى أنوية أكثر بسرعة أقل، وإلى تصميمات خاصة، وإلى تبريد أقوى في مراكز البيانات. وهذا يربط سؤالنا بصفحة الطالب 5."],
+table:{h:["العنصر","قبل حوالي 2005 (قاعدة دينارد تعمل)","بعد حوالي 2005"],r:[["الجهد والتيار مع التصغير","ينخفضان مع الحجم","التسرب يمنع خفض الجهد أكثر"],["الحرارة لكل مليمتر","ثابتة تقريبًا","تزيد مع التصغير"],["سرعة الساعة","تزيد جيلًا بعد جيل","تثبت عند 4 إلى 6 جيجاهرتز"],["طريقة زيادة الأداء","رفع السرعة","إضافة أنوية"]]},
+src:[["Dennard scaling (ويكيبيديا)","https://en.wikipedia.org/wiki/Dennard_scaling"],["Mark Bohr، A 30 Year Retrospective on Dennard's MOSFET Scaling Paper، IEEE، 2007","https://users.cs.duke.edu/~lkw34/papers/dennard-ieee2007.pdf"]]},
+{id:"p3",n:"3: الطلب والطاقة",t:"الطالب 3: الطلب على الخدمات الرقمية وطاقة مراكز البيانات",d:"أثره على طاقة مراكز البيانات + استطلاع رأي",
+q:"كيف أثّر نمو الطلب على الخدمات الرقمية والسحابية على إجمالي الطاقة في مراكز البيانات؟",
+body:["مركز البيانات مبنى مليء بالخوادم تعمل ليل نهار لتشغيل المواقع والتطبيقات والتخزين السحابي. بين عامي 2010 و2018 زاد عدد «نسخ الحوسبة» (الأجهزة الافتراضية) في العالم بنسبة 550%، لكن استهلاك الكهرباء زاد 6% فقط، من 194 إلى 205 تيراوات ساعة. السبب أن الكفاءة تحسنت: انخفض استهلاك الخادم لكل وحدة عمل إلى الربع تقريبًا، وقلّت الطاقة الضائعة في التبريد. لكن الصورة تغيرت بعد ذلك. قدّرت وكالة الطاقة الدولية أن مراكز البيانات استهلكت نحو 415 تيراوات ساعة في 2024، أي حوالي 1.5% من كهرباء العالم، وأن الاستهلاك ينمو نحو 12% سنويًا منذ 2017 مع صعود الذكاء الاصطناعي. وتتوقع أن يتجاوز 945 تيراوات ساعة في 2030.","الخلاصة: التصغير والكفاءة قللا الطاقة للعملية الواحدة، لكن زيادة الطلب كانت أسرع أخيرًا، فارتفع الاستهلاك الكلي. للأمانة العلمية، رقما 2018 و2024 من دراستين مختلفتي الطريقة، فنقارن بينهما بحذر."],
+bars:[["2010 (Masanet)",194,415,""],["2018 (Masanet)",205,415,""],["2024 (وكالة الطاقة)",415,415,"o"]],barTitle:"استهلاك مراكز البيانات (تيراوات ساعة في السنة)",barNote:"اللون البرتقالي يعني دراسة مختلفة الطريقة.",
+survey:true,
+src:[["Masanet وآخرون، Science، 2020","https://www.science.org/doi/10.1126/science.aba3758"],["وكالة الطاقة الدولية، Energy and AI (الملخص التنفيذي)","https://www.iea.org/reports/energy-and-ai/executive-summary"]]},
+{id:"p4",n:"4: خادم 2010 مقابل حديث",t:"الطالب 4: مقارنة خادم 2010 بخادم حديث",d:"مقارنة موثقة بمقياس SPECpower",
+q:"قارن بين خادم من 2010 وخادم حديث في الأداء والذاكرة واستهلاك الطاقة.",
+body:["اختبار SPECpower_ssj2008 يقيس كمية الشغل التي يؤديها الخادم (بوحدة ssj_ops) ويقيس الكهرباء التي يسحبها في الوقت نفسه. اخترنا خادمين لكل منهما 12 نواة حتى تكون المقارنة عادلة: Dell PowerEdge R710 (يوليو 2010) وLenovo ThinkSystem ST45 V3 (نوفمبر 2025). عند التشغيل بكامل الحمل أنجز الخادم الحديث ما يقارب 3 أضعاف شغل القديم، وسحب أقل من نصف كهربائه: 105 وات مقابل 232 وات. وعند الخمول سحب الحديث 21.5 وات والقديم 64 وات. النتيجة الكلية «شغل لكل وات» ارتفعت من 3,034 إلى 20,010، أي حوالي 6.6 مرة.","كيف نقرأ الجدول؟ عدد الأنوية متساوٍ (12)، فالفرق ليس في عدد الأنوية. الخادم الحديث أنجز شغلًا أكثر بكهرباء أقل، فلو استبدل مركز بيانات خوادمه القديمة بحديثة فالمتوقع أن يؤدي الشغل نفسه بكهرباء أقل بكثير. تنبيه: هذه مقارنة بين خادمين فقط من شركتين ومعالجين مختلفين، وليست متوسطًا لكل الخوادم."],
+table:{h:["البند","Dell R710 (2010)","Lenovo ST45 V3 (2025)"],r:[["المعالج","Intel Xeon X5670 × 2","AMD EPYC 4465P × 1"],["عدد الأنوية","12","12"],["الذاكرة","12 جيجابايت","32 جيجابايت"],["الأداء بكامل الحمل (ssj_ops)","910,978","2,806,077"],["الطاقة بكامل الحمل (وات)","232","105"],["الطاقة عند الخمول (وات)","64.0","21.5"],["النتيجة الكلية (ssj_ops لكل وات)","3,034","20,010"]]},
+bars:[["خادم 2010",3034,20010,""],["خادم 2025",20010,20010,"o"]],barTitle:"الشغل لكل وات (النتيجة الكلية)",
+src:[["نتيجة Dell PowerEdge R710، SPEC","https://www.spec.org/power_ssj2008/results/res2010q3/power_ssj2008-20100727-00278.html"],["نتيجة Lenovo ThinkSystem ST45 V3، SPEC","https://www.spec.org/power_ssj2008/results/res2025q4/power_ssj2008-20251201-01548.txt"]]},
+{id:"p5",n:"5: GPU وTPU",t:"الطالب 5: معالجات GPU وTPU والكفاءة بعد تباطؤ قانون مور",d:"هل أنقذت الكفاءة بعد تباطؤ قانون مور؟",
+q:"إلى أي مدى حسّنت معالجات GPU وTPU المتخصصة كفاءة الطاقة في الخوادم بعد تباطؤ قانون مور؟",
+body:["المعالج العادي CPU يؤدي كل أنواع المهام، لكنه لا يتفوق في مهمة بعينها. أما المعالجات المتخصصة فصُمّمت لنوع واحد من العمليات. معالج GPU فيه آلاف الأنوية الصغيرة التي تعمل معًا، ومناسب للرسومات وتدريب الذكاء الاصطناعي. ومعالج TPU شريحة صنعتها جوجل لعمليات الشبكات العصبية، وتعمل في مراكز بياناتها منذ 2015. عندما تباطأ تحسن الشرائح العامة بعد 2005 صار الاتجاه إلى التخصص أحد أهم طرق توفير الطاقة. في دراسة نشرتها جوجل عام 2017 كانت كفاءة TPU في مهام الاستدلال (تشغيل نموذج ذكاء اصطناعي مدرّب) أعلى من وحدات CPU وGPU المعاصرة لها بنحو 30 إلى 80 مرة لكل وات. لكن علينا الانتباه: هذا الرقم لمهمة واحدة هي الاستدلال، ومن جهة صنعت الشريحة، ولا ينطبق على كل البرامج. كما أن زيادة الكفاءة لا تعني نقص الاستهلاك الكلي، فكلما رخص الحساب ازداد استخدامه. لذلك يبقى التقييم: التخصص حسّن الكفاءة جدًا، لكنه لا يلغي الحاجة لإدارة الطلب.","ملخص الفكرة: التخصص يشبه استخدام أداة مناسبة لكل عمل: مفك مخصص للمسمار أفضل وأسرع من أداة تصلح لكل شيء. لذلك تسمح الشرائح المتخصصة بتشغيل الذكاء الاصطناعي بطاقة أقل لكل عملية."],
+bars:[["CPU/GPU معاصر (2015)",1,80,""],["TPU (أدنى تقدير)",30,80,"o"],["TPU (أعلى تقدير)",80,80,"o"]],barTitle:"كفاءة الطاقة لكل وات (1 = CPU/GPU كمرجع)",barNote:"الرسم توضيحي لنسب مأخوذة من دراسة جوجل، وهي لمهام الاستدلال فقط.",suffix:"×",
+src:[["Jouppi وآخرون، In-Datacenter Performance Analysis of a Tensor Processing Unit، ISCA 2017","https://research.google/pubs/in-datacenter-performance-analysis-of-a-tensor-processing-unit/"],["Google Cloud Blog، قياس أداء TPU (30x إلى 80x لكل وات)","https://cloud.google.com/blog/products/gcp/quantifying-the-performance-of-the-tpu-our-first-machine-learning-chip"]]}
+];
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function nav(cur){$("#nav").innerHTML='<a href="#home" class="'+(cur=="home"?"on":"")+'">الرئيسية</a>'+P.map(function(p){return '<a href="#'+p.id+'" class="'+(cur==p.id?"on":"")+'">'+p.n+'</a>'}).join("")}
+function home(){
+return '<div class="card"><b style="color:var(--head)">سؤال البحث الرئيسي</b><p style="margin:4px 0 0"><b>ما أثر تصغير حجم معالجات الحواسيب على تقليل استهلاك الكهرباء في الخوادم (Servers)؟</b></p></div>'+
+'<h2>مقدمة</h2><p>في عام 1965 لاحظ جوردون مور أن عدد الترانزستورات في الشريحة الواحدة يتضاعف تقريبًا كل عامين. سُمّيت هذه الملاحظة «قانون مور». كلما صغر الترانزستور دخل منه عدد أكبر في الشريحة، وصار الحاسوب أسرع وأرخص. لكن السؤال: هل جعل التصغير الخوادم توفّر في الكهرباء فعلًا؟ الخوادم هي الحواسيب التي تشغّل المواقع والتطبيقات والسحابة، وتعمل ليل نهار في مراكز البيانات. ستجد في الصفحات الخمس أن الإجابة فيها جزء مفرح وجزء مقلق: الطاقة لكل عملية قلّت كثيرًا، لكن طلبنا على الخدمات الرقمية زاد بسرعة.</p>'+
+'<h2>صفحات المجموعة</h2><div class="grid">'+P.map(function(p){return '<a href="#'+p.id+'"><b>'+esc(p.t.split(":")[0]+": "+p.n.split(": ")[1])+'</b>'+esc(p.d)+'</a>'}).join("")+'</div>'+
+'<h2>خلاصة المجموعة</h2><div class="card">التصغير خفّض الطاقة اللازمة للعملية الواحدة بشدة، لكنه توقف عن تقليل الحرارة تلقائيًا بعد حوالي 2005. ولأن الطلب على الحوسبة زاد أكثر، ارتفع استهلاك مراكز البيانات الكلي. الحل الحالي يجمع بين معالجات متخصصة وتحسين كفاءة المراكز.</div>'+
+'<p class="note">ملحوظة: كل رقم في هذا الموقع له مصدر مذكور في صفحته.</p>'}
+function bars(p){if(!p.bars)return"";return '<h2>رسم بياني: '+p.barTitle+'</h2><div class="card">'+p.bars.map(function(b){return '<div class="row"><span>'+b[0]+'</span><div class="track"><div class="fill '+b[3]+'" style="width:'+Math.max(1,b[1]/b[2]*100)+'%"></div></div><b>'+b[1].toLocaleString("en")+(p.suffix||"")+'</b></div>'}).join("")+(p.barNote?'<div class="note">'+p.barNote+'</div>':"")+'</div>'}
+function tbl(p){if(!p.table)return"";return '<h2>جدول مقارنة</h2><div class="card scroll"><table><tr>'+p.table.h.map(function(h){return '<th>'+h+'</th>'}).join("")+'</tr>'+p.table.r.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join("")+'</tr>'}).join("")+'</table></div>'}
+function tl(p){if(!p.tl)return"";return '<h2>خط زمني</h2><div class="tl">'+p.tl.map(function(e){return '<div><b>'+e[0]+'</b>'+e[1]+'<br>'+e[2]+'</div>'}).join("")+'</div><p class="note">'+p.note+'</p>'}
+var OPT=["أقل من ساعتين","من 2 إلى 4 ساعات","من 4 إلى 6 ساعات","أكثر من 6 ساعات"];
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+var mem=[0,0,0,0];
+function survey(){
+var v=store("moore-votes")||mem.slice();var tot=v.reduce(function(a,b){return a+b},0);
+return '<h2>استطلاع رأي: استخدامك للخدمات الرقمية</h2><div class="card"><b>كم ساعة تستخدم الخدمات الرقمية (تطبيقات، فيديو، ألعاب سحابية) يوميًا؟</b>'+
+OPT.map(function(o,i){return '<label><input type="radio" name="o" value="'+i+'"> '+o+'</label>'}).join("")+
+'<button onclick="vote()">صوّت</button><div style="margin-top:12px">'+
+OPT.map(function(o,i){var pc=tot?Math.round(v[i]/tot*100):0;return '<div class="row"><span style="width:110px">'+o+'</span><div class="track"><div class="fill o" style="width:'+pc+'%"></div></div><b>'+pc+'%</b></div>'}).join("")+
+'</div><div class="note">عدد الأصوات: '+tot+' · النتائج محفوظة في متصفحك فقط، وليست عينة علمية.</div></div>'}
+function vote(){var s=document.querySelector('input[name=o]:checked');if(!s)return;var v=store("moore-votes")||mem.slice();v[+s.value]++;mem=v;store("moore-votes",v);render()}
+function page(p,i){
+var h='<div class="card"><b>السؤال الفرعي:</b> '+p.q+'</div><h2>الشرح</h2>'+p.body.map(function(t){return '<p>'+t+'</p>'}).join("")+tl(p)+tbl(p)+bars(p)+(p.survey?survey():"")+
+'<h2>المصادر</h2><ol class="src">'+p.src.map(function(s){return '<li>'+s[0]+': <a href="'+s[1]+'" target="_blank" rel="noopener">'+s[1]+'</a></li>'}).join("")+'</ol>';
+var prev=i>0?'<a href="#'+P[i-1].id+'">← السابق</a>':'<a href="#home">← الرئيسية</a>';
+var next=i<4?'<a href="#'+P[i+1].id+'">التالي →</a>':'<a href="#home">الرئيسية →</a>';
+return h+'<div class="pager">'+next+prev+'</div>'}
+function render(){
+var id=(location.hash||"#home").slice(1);var i=P.findIndex(function(p){return p.id==id});
+if(i<0){id="home"}
+nav(id);$("#t").textContent=i<0?"قانون مور وطاقة الخوادم":P[i].t;
+$("#app").innerHTML=i<0?home():page(P[i],i);document.title=$("#t").textContent}
+window.addEventListener("hashchange",function(){render();window.scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>
